@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="astro-offline-license-starter — Zero-Dependency Offline ECDSA P-256 License Starter"
+  description="Ship zero-subscription, offline-first Astro 5 web apps with WebCrypto ECDSA P-256 cryptographic license verification and IndexedDB storage."
+  includeManifest={false}
+  activeNav="home"
+>
+  <section class="hero">
+    <span class="eyebrow">Astro 5 · WebCrypto ES256 · IndexedDB · Zero Crypto Deps</span>
+    <h1>Offline-first cryptographic licensing for one-time Astro apps.</h1>
+    <p class="lead">
+      Verify signed ECDSA P-256 license tokens in less than 1 ms with zero license-server calls,
+      zero npm crypto dependencies, and clean offline PWA caching designed for Cloudflare Pages.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/app">Launch Offline App Demo →</a>
+      <a
+        class="btn"
+        href="https://kit.xiaomidi.fun/#sandbox"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Try Live Sandbox
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-3">
+      <article class="card">
+        <h3>Pure WebCrypto ECDSA P-256</h3>
+        <p>
+          Canonical JSON serialization, strict Base64URL decoding, and native
+          <code>crypto.subtle</code> verification working identically in modern browsers and Node 20+.
+        </p>
+      </article>
+      <article class="card">
+        <h3>SEO-Safe Offline PWA</h3>
+        <p>
+          Built with <code>build.format: 'file'</code> and <code>navigateFallback: '/app'</code>.
+          Service Worker registers only on <code>/app</code> so marketing pages stay zero-overhead.
+        </p>
+      </article>
+      <article class="card">
+        <h3>IndexedDB With Fallback</h3>
+        <p>
+          Persists verified license state and offline app records locally in IndexedDB, with
+          automatic in-memory fallback for SSR and Vitest suites.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">60-Second Quick Start</h2>
+    <pre class="code-block"><code>npm install
+npm run keygen:dev -- --issue --email dev@example.com --plan pro --days 365
+npm test
+npm run build</code></pre>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Built in Production With This Architecture</h2>
+    <div class="grid-3">
+      <article class="card">
+        <h3><a href="https://oncebill.xiaomidi.fun" target="_blank" rel="noopener noreferrer">OnceBill ($29)</a></h3>
+        <p>One-time offline invoice generator with client-side PDF export and zero recurring fees.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://paperaloud.xiaomidi.fun" target="_blank" rel="noopener noreferrer">PaperAloud ($24)</a></h3>
+        <p>Local offline neural PDF reader using on-device WASM/ONNX models with CacheFirst runtime caching.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://oncebins.xiaomidi.fun" target="_blank" rel="noopener noreferrer">OnceBins ($39)</a></h3>
+        <p>Offline QR storage bin &amp; home inventory organizer backed by IndexedDB.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Offline License Workbench — astro-offline-license-starter"
+  description="Verify ECDSA P-256 license tokens completely offline via WebCrypto, simulate 1-byte tampering, and persist unlocked state in IndexedDB."
+  includeManifest={true}
+  activeNav="app"
+>
+  <section class="section" style="padding-top: 28px;">
+    <div style="margin-bottom: 18px;">
+      <h1 style="margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em;">
+        Offline License Workbench
+      </h1>
+      <p class="muted small" style="margin: 0;">
+        Everything on this page runs 100% locally in your browser using WebCrypto (ECDSA P-256) and IndexedDB.
+        Disconnect your network and reload <code>/app</code> — verification and persistence keep working.
+      </p>
+    </div>
+
+    <div class="status-bar" aria-live="polite">
+      <span id="status-network" class="pill">Network: Checking…</span>
+      <span id="status-storage" class="pill">Storage: Initializing…</span>
+      <span id="status-sw" class="pill">PWA SW: Registering…</span>
+      <span id="status-license" class="pill">License: Checking…</span>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: ECDSA P-256 Verifier & Tamper Lab -->
+      <section class="card" aria-labelledby="verifier-heading">
+        <h2 id="verifier-heading" style="margin: 0 0 8px; font-size: 1.12rem;">
+          1. Offline ECDSA P-256 Verifier
+        </h2>
+        <p class="small muted" style="margin: 0 0 14px;">
+          Generate an ephemeral browser keypair &amp; signed token, or paste output from
+          <code>npm run keygen:dev -- --issue</code>.
+        </p>
+
+        <div class="actions-row" style="margin-top: 0; margin-bottom: 14px;">
+          <button id="btn-generate-demo" type="button" class="btn btn-primary btn-sm">
+            Generate Browser Keypair &amp; Test Token
+          </button>
+          <button id="btn-tamper-payload" type="button" class="btn btn-danger btn-sm">
+            Tamper 1 Byte (Payload)
+          </button>
+          <button id="btn-tamper-sig" type="button" class="btn btn-danger btn-sm">
+            Tamper 1 Byte (Signature)
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="input-issuer">Expected Issuer (<code>iss</code>)</label>
+          <input id="input-issuer" type="text" class="mono" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="input-public-jwk">Public ECDSA P-256 JWK (never contains <code>"d"</code>)</label>
+          <textarea id="input-public-jwk" rows="5" class="mono" spellcheck="false"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="input-license-token">Compact Offline License Token (<code>header.payload.signature</code>)</label>
+          <textarea
+            id="input-license-token"
+            rows="4"
+            class="mono"
+            spellcheck="false"
+            placeholder="Paste a signed AOL1 token or click Generate above..."
+          ></textarea>
+        </div>
+
+        <div class="actions-row">
+          <button id="btn-verify" type="button" class="btn btn-primary">
+            Verify &amp; Save Offline
+          </button>
+          <button id="btn-clear-license" type="button" class="btn">
+            Clear Saved License
+          </button>
+        </div>
+
+        <div id="verify-result" class="result-box" aria-live="polite">
+          <p class="small muted" style="margin: 0;">
+            Ready. Click <strong>Generate Browser Keypair &amp; Test Token</strong> to run a live
+            ECDSA P-256 verification cycle.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right: IndexedDB Offline Notes Vault -->
+      <section class="card" aria-labelledby="vault-heading">
+        <h2 id="vault-heading" style="margin: 0 0 8px; font-size: 1.12rem;">
+          2. Offline IndexedDB Vault (License-Gated)
+        </h2>
+        <p id="note-quota-hint" class="small muted" style="margin: 0 0 14px;">
+          Loading local notes…
+        </p>
+
+        <form id="form-note">
+          <div class="field">
+            <label for="input-note-title">Note Title</label>
+            <input
+              id="input-note-title"
+              type="text"
+              placeholder="e.g. Offline invoice #1042"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="input-note-body">Note Body</label>
+            <textarea
+              id="input-note-body"
+              rows="3"
+              placeholder="Stored locally in IndexedDB — survives reloads and airplane mode."
+            ></textarea>
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary btn-sm">Save Note Offline</button>
+            <button id="btn-export-notes" type="button" class="btn btn-sm" disabled>
+              Export JSON (Pro)
+            </button>
+          </div>
+        </form>
+
+        <ul id="note-list" class="note-list"></ul>
+      </section>
+    </div>
+  </section>
+
+  <script>
+    import { initAppWorkbench } from '../components/AppWorkbench';
+
+    initAppWorkbench();
+
+    // Register the offline Service Worker ONLY on `/app` (never on SEO marketing `/`).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((error) => {
+          console.warn('[PWA] Service Worker registration skipped:', error);
+        });
+      });
+    }
+  </script>
+</BaseLayout>
