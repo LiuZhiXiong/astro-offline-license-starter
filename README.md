@@ -68,6 +68,8 @@ node scripts/keygen-dev.mjs --issue --email dev@example.com --plan pro --days 36
 Paste the printed **Public JWK** and **Token** directly into `/app` — or copy `.env.example` to `.env` and set `PUBLIC_LICENSE_PUBLIC_KEY`.
 
 > **Security Note:** `DEV_DEMO_PUBLIC_JWK` in `src/lib/license/config.ts` and `.env.example` is a **DEV-ONLY** placeholder public key (its private key was discarded at generation time). Never commit any private JWK (containing `"d"`) to Git or expose it to `PUBLIC_*` environment variables.
+>
+> **Engineering Scope:** Offline cryptographic verification prevents forged tokens and casual key sharing without phone-home servers; like any client-side web app, it is not DRM against local JS modification.
 
 ---
 
